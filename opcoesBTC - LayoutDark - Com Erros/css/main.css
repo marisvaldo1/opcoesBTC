@@ -1,0 +1,53 @@
+/* Arquivo principal que importa todos os módulos */
+@import url('base.css');
+@import url('controls.css');
+@import url('buttons.css');
+@import url('modals.css');
+@import url('tables.css');
+@import url('cards.css');
+@import url('notifications.css');
+@import url('custom-styles.css');
+
+/* Estilos responsivos centralizados */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .auto-update-group,
+    .analysis-toggle {
+        justify-content: center;
+    }
+    
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .operations-table {
+        font-size: 0.9em;
+    }
+    
+    .operations-table th,
+    .operations-table td {
+        padding: 8px;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,13 @@
+[
+    { "type": "CALL", "strike": 121000, "annualRate": 5.41, "days": 3, "btcInvested": 0.01913000, "btcPremium": 0.00005733 },
+    { "type": "CALL", "strike": 119000, "annualRate": 0.06, "days": 4, "btcInvested": 0.01906000, "btcPremium": 0.00006671 },
+    { "type": "PUT", "strike": 117000, "annualRate": 1.56, "days": 3, "btcInvested": 0.00108247, "btcPremium": 0.00000459 },
+    { "type": "PUT", "strike": 120500, "annualRate": 4.60, "days": 3, "btcInvested": 0.01793000, "btcPremium": 0.00006602 },
+    { "type": "CALL", "strike": 118000, "annualRate": 2.43, "days": 4, "btcInvested": 0.01785000, "btcPremium": 0.00008318 },
+    { "type": "CALL", "strike": 118500, "annualRate": 1.90, "days": 4, "btcInvested": 0.0000251, "btcPremium": 0.00000459 },
+    { "type": "CALL", "strike": 121000, "annualRate": 0.29, "days": 4, "btcInvested": 0.01785000, "btcPremium": 0.00004309 },
+    { "type": "PUT", "strike": 120000, "annualRate": 0.36, "days": 4, "btcInvested": 0.01785000, "btcPremium": 0.00006347 },
+    { "type": "CALL", "strike": 118000, "annualRate": 0.43, "days": 3, "btcInvested": 0.01750000, "btcPremium": 0.00006847 },
+    { "type": "CALL", "strike": 118000, "annualRate": 0.43, "days": 1, "btcInvested": 0.00001700, "btcPremium": 0.00000016 },
+    { "type": "CALL", "strike": 113000, "annualRate": 0.43, "days": 1, "btcInvested": 0.00001756, "btcPremium": 0.00000010 }
+]

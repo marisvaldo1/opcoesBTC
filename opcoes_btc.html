@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Opções BTC</title>
+    <link rel="stylesheet" href="opcoes_btc.css">
+    <script src="opcoes_btc.js"></script>
+</head>
+
+<!-- Start no servidor
+python -m http.server -->
+
+<body>
+    <div class="container">
+        <h1>📊 Analisador de Opções BTC</h1>
+
+        <div class="controls">
+            <div class="price-info">
+                <div>
+                    <div class="price-display">$<span id="priceDisplay">0,00</span></div>
+                    <div class="last-update" id="lastUpdate">Última atualização: Manual</div>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="currentPrice">Cotação Manual BTC/USDT:</label>
+                <input type="number" id="currentPrice" value="0" step="0.01" onchange="updateManualPrice()">
+            </div>
+            <button onclick="updateCurrentPrice()">🔄 Atualizar da Binance</button>
+            <div class="auto-update">
+                <input type="checkbox" id="autoUpdate" onchange="toggleAutoUpdate()">
+                <label for="autoUpdate">Auto-atualizar (30s)</label>
+            </div>
+            <button onclick="loadSampleData()">📊 Dados de Exemplo</button>
+            <button onclick="clearData()">🗑️ Limpar</button>
+        </div>
+
+        <div class="table-section">
+            <h2>➕ Adicionar Nova Operação</h2>
+            <div class="add-operation">
+                <div class="input-group">
+                    <label for="newType">Tipo:</label>
+                    <select id="newType">
+                        <option value="CALL">CALL</option>
+                        <option value="PUT">PUT</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="newRate">Strike:</label>
+                    <input type="number" id="newStrike" step="0.01" placeholder="121000">
+                </div>
+                <div class="input-group">
+                    <label for="newRate">Juro Anual (%):</label>
+                    <input type="number" id="newRate" step="0.01" placeholder="37.60">
+                </div>
+                <div class="input-group">
+                    <label for="newDays">Prazo (dias):</label>
+                    <input type="number" id="newDays" placeholder="3">
+                </div>
+                <div class="input-group">
+                    <label for="newBtcInvested">Valor Investido BTC:</label>
+                    <input type="number" id="newBtcInvested" step="0.00000001" placeholder="0.01913000">
+                </div>
+                <div class="input-group">
+                    <label for="newBtcPremium">Prêmio BTC:</label>
+                    <input type="number" id="newBtcPremium" step="0.00000001" placeholder="0.00005912">
+                </div>
+                <button onclick="addOperation()" style="grid-column: span 2;">➕ Adicionar Operação</button>
+            </div>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <h3>💰 Lucro Total BTC</h3>
+                <div class="value" id="totalProfitBTC">0.00000000</div>
+                <small>Bitcoin acumulado</small>
+                <div class="avg-price">Preço médio em dólar</div>
+                <div class="avg-price-value" id="avgPriceBTC">U$ 0.00</div>
+            </div>
+            <div class="summary-card">
+                <h3>💵 Lucro Total USDT</h3>
+                <div class="value" id="totalProfitUSDT">$0.00</div>
+                <small>Valor em dólar</small>
+            </div>
+            <div class="summary-card">
+                <h3>📊 Operações Exercidas</h3>
+                <div class="value" id="exercisedCount">0</div>
+                <small>Total de exercícios</small>
+            </div>
+            <div class="summary-card">
+                <h3>📈 Taxa de Sucesso</h3>
+                <div class="value" id="successRate">0%</div>
+                <small>Taxa de sucesso</small>
+            </div>
+        </div>
+
+        <div class="show-analysis-container">
+            <input type="checkbox" id="showAnalysis" checked>
+            <label for="showAnalysis">Mostrar Análise Detalhada</label>
+        </div>
+
+        <div class="tables-container">
+            <div class="table-section" id="detailedAnalysisSection">
+                <h2>📈 Análise Detalhada das Operações</h2>
+                <div style="overflow-x: auto;">
+                    <table id="operationsTable">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Strike</th>
+                                <th>Taxa Anual</th>
+                                <th>Prazo (dias)</th>
+                                <th>Valor Investido BTC</th>
+                                <th>Prêmio BTC</th>
+                                <th>Prêmio USDT</th>
+                                <th>Exercido?</th>
+                                <th>Lucro/Prejuízo BTC</th>
+                                <th>Lucro/Prejuízo USDT</th>
+                                <th>Status</th>
+                                <th>Rendimento %</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="operationsBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
