@@ -1,0 +1,227 @@
+/* AdminKit Theme - Ajustado para layout inline */
+:root {
+    /* Cores principais do AdminKit */
+    --adminkit-bg-primary: #222e3c;
+    --adminkit-bg-secondary: #2c3e50;
+    --adminkit-bg-card: #34495e;
+    --adminkit-bg-sidebar: #1a252f;
+    --adminkit-text-primary: #ffffff;
+    --adminkit-text-secondary: #bdc3c7;
+    --adminkit-text-muted: #95a5a6;
+    --adminkit-accent-blue: #3498db;
+    --adminkit-accent-orange: #f7931e;
+    --adminkit-accent-green: #27ae60;
+    --adminkit-accent-purple: #9b59b6;
+    --adminkit-border: #34495e;
+    --adminkit-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Reset e base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    color: var(--adminkit-text-primary);
+    line-height: 1.6;
+    font-size: 14px;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Container principal */
+.container {
+    max-width: none;
+    margin: 0;
+    background: transparent;
+    min-height: auto;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Main content area */
+.main-content {
+    padding: 0;
+}
+
+/* Botão de adicionar operação */
+.add-operation-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.add-operation-btn {
+    background: var(--adminkit-accent-green);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-operation-btn:hover {
+    background: #229954;
+    transform: translateY(-1px);
+}
+
+/* Backup card ajustado */
+.backup-card {
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    border-radius: 0;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.backup-card h3 {
+    color: var(--adminkit-text-primary);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tabela ajustada */
+.table-section {
+    background: var(--adminkit-bg-card);
+    border-radius: 0;
+    padding: 25px;
+    border: 1px solid var(--adminkit-border);
+}
+
+.table-section h2 {
+    color: var(--adminkit-text-primary);
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .global-card {
+        margin: 10px auto;
+    }
+    
+    /* Header do card global */
+    .global-card-header {
+        background: var(--adminkit-bg-card);
+        border-bottom: 1px solid var(--adminkit-border);
+        padding: 20px 30px;
+        border-radius: 12px 12px 0 0;
+    }
+    
+    .global-card-header .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+    
+    .global-card-header h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        color: var(--adminkit-text-primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    /* Controles reorganizados */
+    .controls-inline {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+    
+    .control-item {
+        background: var(--adminkit-bg-card);
+        border: 1px solid var(--adminkit-border);
+        border-radius: 8px;
+        padding: 12px 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 140px;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .control-item label {
+        color: var(--adminkit-text-secondary);
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .control-item input,
+    .control-item select {
+        background: var(--adminkit-bg-primary);
+        border: 1px solid var(--adminkit-border);
+        color: var(--adminkit-text-primary);
+        padding: 6px 8px;
+        border-radius: 6px;
+        font-size: 12px;
+        width: 100%;
+        max-width: 120px;
+    }
+    
+    .control-item button {
+        width: 100%;
+        max-width: 140px;
+    }
+    
+    /* Responsividade melhorada */
+    @media (max-width: 1024px) {
+        .controls-inline {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .global-card-header {
+            padding: 15px 20px;
+        }
+        
+        .global-card-header .header-content {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+        
+        .controls-inline {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .control-item {
+            min-width: auto;
+        }
+    }
+    
+    .global-card-body {
+        padding: 20px;
+    }
+}

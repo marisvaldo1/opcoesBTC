@@ -89,11 +89,3 @@ function openDeleteModal(operationId) {
 function closeDeleteModal() {
     modalManager.closeDeleteModal();
 }
-
-// Variável global para compatibilidade
-let deleteOperationId = null;
-
-// Sincronizar com o gerenciador
-setInterval(() => {
-    deleteOperationId = modalManager.getDeleteOperationId();
-}, 100);

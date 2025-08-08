@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Dashboard - AdminKit Style</title>
+    <!-- Google Fonts - Inter (usado no AdminKit) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS específicos -->
+    <link rel="stylesheet" href="css/adminkit-theme.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <!-- Bibliotecas externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+</head>
+
+<body>
+    <!-- Card Global Centralizado -->
+    <div class="global-card">
+        <!-- Header do Card Global -->
+        <div class="global-card-header">
+            <div class="header-content">
+                <h1>📊 Crypto Dashboard</h1>
+                <div class="theme-toggle-container">
+                    <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema">
+                        <span class="sun-icon">☀️</span>
+                        <span class="moon-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Corpo do Card Global -->
+        <div class="global-card-body">
+            <div class="container">
+                <!-- Main content -->
+                <div class="main-content">
+                    <!-- Controles inline -->
+                    <div class="controls-inline">
+                        <!-- Card de cotação - largura reduzida -->
+                        <div class="price-card price-card-compact">
+                            <h3>USD/BTC</h3>
+                            <div class="value">$<span id="priceDisplay">116567,98</span></div>
+                            <small id="lastUpdate">14:45:48</small>
+                        </div>
+                        
+                        <!-- Cotação manual -->
+                        <div class="control-item">
+                            <label for="currentPrice">Cotação Manual:</label>
+                            <input type="number" id="currentPrice" value="116567.98" step="0.01" onchange="updateManualPrice()">
+                        </div>
+                        
+                        <!-- Botão atualizar - movido para cima -->
+                        <div class="control-item">
+                            <button class="binance-update-btn" onclick="updateCurrentPrice()">🔄 Atualizar da Binance</button>
+                        </div>
+                        
+                        <!-- Auto-atualizar - abaixo do botão -->
+                        <div class="control-item">
+                            <input type="checkbox" id="autoUpdate" onchange="toggleAutoUpdate()">
+                            <label for="autoUpdate">Auto-atualizar</label>
+                            <select id="autoUpdateInterval" disabled>
+                                <option value="10">10s</option>
+                                <option value="20">20s</option>
+                                <option value="30" selected>30s</option>
+                                <option value="50">50s</option>
+                                <option value="60">1min</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Mostrar análise detalhada - desmarcado por padrão -->
+                        <div class="control-item">
+                            <input type="checkbox" id="showDetailedAnalysis" onchange="toggleDetailedAnalysis()">
+                            <label for="showDetailedAnalysis">Mostrar Análise Detalhada</label>
+                        </div>
+                    </div>
+
+                    <!-- Botão para adicionar nova operação -->
+                    <div class="add-operation-section">
+                        <button class="add-operation-btn" onclick="openOperationModal()">➕ Adicionar Nova Operação</button>
+                    </div>
+
+                    <!-- Cards de métricas - todos iguais, em uma linha -->
+                    <div class="summary">
+                        <div class="summary-card">
+                            <h3>LUCRO TOTAL BTC</h3>
+                            <div class="value" id="totalProfitBTC">0.00000000</div>
+                            <small>Bitcoin acumulado</small>
+                        </div>
+                        <div class="summary-card">
+                            <h3>LUCRO TOTAL USDT</h3>
+                            <div class="value" id="totalProfitUSDT">$0.00</div>
+                            <small>Valor em dólar</small>
+                        </div>
+                        <div class="summary-card">
+                            <h3>OPERAÇÕES EXERCIDAS</h3>
+                            <div class="value" id="exercisedCount">0</div>
+                            <small>Total de exercícios</small>
+                        </div>
+                        <div class="summary-card">
+                            <h3>TAXA DE SUCESSO</h3>
+                            <div class="value" id="successRate">0.0%</div>
+                            <small>Operações lucrativas</small>
+                        </div>
+                    </div>
+
+                    <!-- Seção de Gerenciamento de Backup -->
+                    <div class="backup-section">
+                        <div class="backup-card">
+                            <h3>🗄️ Gerenciamento de Backup</h3>
+                            
+                            <!-- Botões de backup em linha -->
+                            <div class="backup-controls-inline">
+                                <button id="downloadBackup" class="backup-btn">
+                                    📥 Baixar Backup JSON
+                                </button>
+                                
+                                <input type="file" id="uploadBackup" accept=".json" style="display: none;">
+                                <button id="uploadBackupBtn" class="backup-btn">
+                                    📤 Restaurar do Backup JSON
+                                </button>
+                                
+                                <button id="manualBackup" class="backup-btn">
+                                    💾 Salvar Backup Manual
+                                </button>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Tabela de operações -->
+                    <div class="tables-container" id="detailedAnalysisSection">
+                        <div class="table-section">
+                            <h2>📈 Análise Detalhada das Operações</h2>
+                            <div style="overflow-x: none;">
+                                <table id="operationsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Ativo</th>
+                                            <th>Tipo</th>
+                                            <th>Strike</th>
+                                            <th>Taxa Anual</th>
+                                            <th>Prazo (dias)</th>
+                                            <th>Valor Investido BTC</th>
+                                            <th>Prêmio BTC</th>
+                                            <th>Prêmio USDT</th>
+                                            <th>Exercido?</th>
+                                            <th>Lucro/Prejuízo BTC</th>
+                                            <th>Lucro/Prejuízo USDT</th>
+                                            <th>Status</th>
+                                            <th>Rendimento %</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="operationsBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ... resto dos modais permanecem iguais ... -->
+    <!-- Modal de Operação -->
+    <div id="operationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">➕ Adicionar Nova Operação</h2>
+                <span class="close" onclick="closeOperationModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="operationForm">
+                    <input type="hidden" id="editOperationId">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="newAsset">Ativo:</label>
+                            <input type="text" id="newAsset" value="BTCUSDT" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newType">Tipo:</label>
+                            <select id="newType" required>
+                                <option value="call">Call</option>
+                                <option value="put">Put</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newStrike">Strike (USDT):</label>
+                            <input type="number" id="newStrike" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newRate">Taxa Anual (%):</label>
+                            <input type="number" id="newRate" step="0.01" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newDays">Prazo (dias):</label>
+                            <input type="number" id="newDays" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newBtcInvested">BTC Investido:</label>
+                            <input type="number" id="newBtcInvested" step="0.00000001" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newBtcPremium">Prêmio BTC:</label>
+                            <input type="number" id="newBtcPremium" step="0.00000001" required>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button type="button" class="btn btn-cancel" onclick="closeOperationModal()">❌ Cancelar</button>
+                        <button type="button" id="saveButton" class="btn btn-save" onclick="addOperation()">💾 Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Exclusão -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>🗑️ Confirmar Exclusão</h2>
+                <span class="close" onclick="closeDeleteModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir esta operação?</p>
+                <div class="modal-buttons">
+                    <button type="button" class="btn btn-cancel" onclick="closeDeleteModal()">❌ Cancelar</button>
+                    <button type="button" class="btn btn-delete" onclick="confirmDelete()">🗑️ Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Área para notificações -->
+    <div id="notifications-area" class="notifications-container"></div>
+
+    <!-- Scripts -->
+    <script src="js/notifications.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/modal-manager.js"></script>
+    <script src="js/opcoes_btc.js"></script>
+</body>
+
+</html>

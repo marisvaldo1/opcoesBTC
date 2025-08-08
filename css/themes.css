@@ -1,0 +1,96 @@
+/* Sistema de Temas */
+:root {
+    /* Tema claro - fundo mais claro */
+    --adminkit-bg-primary: #f8f9fa;
+    --adminkit-bg-secondary: #ffffff;
+    --adminkit-bg-card: #ffffff;
+    --adminkit-bg-sidebar: #ffffff;
+    --adminkit-text-primary: #212529;
+    --adminkit-text-secondary: #6c757d;
+    --adminkit-text-muted: #adb5bd;
+    --adminkit-accent-blue: #3498db;
+    --adminkit-accent-orange: #f39c12;
+    --adminkit-accent-green: #27ae60;
+    --adminkit-accent-purple: #9b59b6;
+    --adminkit-border: #dee2e6;
+    --adminkit-shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* Tema escuro */
+[data-theme="dark"] {
+    --adminkit-bg-primary: #222e3c;
+    --adminkit-bg-secondary: #2c3e50;
+    --adminkit-bg-card: #34495e;
+    --adminkit-bg-sidebar: #1a252f;
+    --adminkit-text-primary: #ffffff;
+    --adminkit-text-secondary: #bdc3c7;
+    --adminkit-text-muted: #95a5a6;
+    --adminkit-accent-blue: #3498db;
+    --adminkit-accent-orange: #f39c12;
+    --adminkit-accent-green: #27ae60;
+    --adminkit-accent-purple: #9b59b6;
+    --adminkit-border: #34495e;
+    --adminkit-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Toggle de tema */
+.theme-toggle {
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    color: var(--adminkit-text-secondary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    background: var(--adminkit-bg-secondary);
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px var(--adminkit-shadow);
+}
+
+.theme-toggle .sun-icon,
+.theme-toggle .moon-icon {
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* Mostrar apenas o ícone apropriado */
+[data-theme="light"] .theme-toggle .moon-icon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .sun-icon {
+    display: none;
+}
+
+/* Animação de transição de tema */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card,
+.modal-content,
+.summary-card,
+.backup-card,
+.global-card,
+.global-card-header,
+.global-card-body {
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Correções específicas para tema claro */
+[data-theme="light"] {
+    --adminkit-bg-primary: #f8f9fa;
+    --adminkit-bg-secondary: #ffffff;
+    --adminkit-bg-card: #ffffff;
+}
+
+/* Garantir que o body use o fundo claro */
+[data-theme="light"] body {
+    background: #f8f9fa !important;
+}

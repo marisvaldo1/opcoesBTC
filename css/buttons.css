@@ -1,0 +1,218 @@
+/* Sistema de Botões baseado no AdminKit - Padrão da Imagem 2 */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    font-family: inherit;
+    gap: 8px;
+    min-height: 40px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Botão primário - estilo da imagem 2 */
+.btn-primary {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #2563eb;
+    border-color: #2563eb;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Botão secundário */
+.btn-secondary {
+    background: var(--adminkit-bg-card);
+    border-color: var(--adminkit-border);
+    color: var(--adminkit-text-primary);
+    font-weight: 500;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--adminkit-bg-secondary);
+    box-shadow: 0 2px 8px var(--adminkit-shadow);
+}
+
+/* Botão de sucesso - verde padrão */
+.btn-success {
+    background: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #059669;
+    border-color: #059669;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* Botão de perigo */
+.btn-danger {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background: #dc2626;
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Botão de aviso */
+.btn-warning {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-warning:hover:not(:disabled) {
+    background: #d97706;
+    border-color: #d97706;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+/* Tamanhos de botões */
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+    min-height: 32px;
+}
+
+.btn-lg {
+    padding: 14px 28px;
+    font-size: 16px;
+    min-height: 48px;
+}
+
+/* Botão de adicionar operação - destaque especial */
+.add-operation-btn {
+    background: #10b981;
+    border: 1px solid #10b981;
+    color: #ffffff;
+    padding: 14px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+.add-operation-btn:hover {
+    background: #059669;
+    border-color: #059669;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Botões de backup - estilo padrão */
+.backup-btn {
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    color: var(--adminkit-text-primary);
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.backup-btn:hover {
+    background: var(--adminkit-bg-secondary);
+    box-shadow: 0 4px 12px var(--adminkit-shadow);
+    transform: translateY(-1px);
+}
+
+/* Botão de atualização da Binance */
+.binance-update-btn {
+    background: #f59e0b;
+    border: 1px solid #f59e0b;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+}
+
+.binance-update-btn:hover {
+    background: #d97706;
+    border-color: #d97706;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Botões de modal */
+.btn-save {
+    background: #10b981;
+    border-color: #10b981;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-save:hover:not(:disabled) {
+    background: #059669;
+    border-color: #059669;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.btn-cancel {
+    background: var(--adminkit-bg-card);
+    border-color: var(--adminkit-border);
+    color: var(--adminkit-text-secondary);
+    font-weight: 500;
+}
+
+.btn-cancel:hover:not(:disabled) {
+    background: var(--adminkit-bg-secondary);
+    box-shadow: 0 2px 8px var(--adminkit-shadow);
+}
+
+.btn-delete {
+    background: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-delete:hover:not(:disabled) {
+    background: #dc2626;
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
