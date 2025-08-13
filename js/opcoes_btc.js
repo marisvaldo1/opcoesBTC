@@ -70,7 +70,139 @@ function closeOperationModal() {
 }
 
 // Carregar operações do banco local
-// Funções para manipular o arquivo JSON
+// Substituir as funções de manipulação de dados
+
+// Carregar operações usando dbjson
+async function loadOperations() {
+    try {
+        // Aguardar inicialização do database se necessário
+        if (!window.database.initialized) {
+            await window.database.initialize();
+        }
+        
+        // Carregar operações do dbjson
+        operations = await window.database.getAllOperations();
+        
+        updateTable();
+        updateSummary();
+        console.log(`📊 ${operations.length} operações carregadas via dbjson`);
+    } catch (error) {
+        console.error('Erro ao carregar operações:', error);
+        
+        // Fallback para método anterior em caso de erro
+        try {
+            operations = await loadOperationsFromJSON();
+            updateTable();
+            updateSummary();
+            console.log(`📊 ${operations.length} operações carregadas via fallback`);
+        } catch (fallbackError) {
+            console.error('Erro no fallback:', fallbackError);
+            if (typeof showNotification === 'function') {
+                showNotification('❌ Erro ao carregar operações', 'error');
+            }
+        }
+    }
+}
+
+// Adicionar operação usando dbjson
+async function addOperation() {
+    const asset = formatAsset(document.getElementById('newAsset').value);
+    const type = document.getElementById('newType').value;
+    const strike = parseFloat(document.getElementById('newStrike').value);
+    const annualRate = parseFloat(document.getElementById('newRate').value);
+    const days = parseInt(document.getElementById('newDays').value);
+    const btcInvested = parseFloat(document.getElementById('newBtcInvested').value);
+    const btcPremium = parseFloat(document.getElementById('newBtcPremium').value);
+    
+    if (!validateAsset(asset)) {
+        if (typeof showNotification === 'function') {
+            showNotification('❌ Ativo não permitido. Use BTCUSDT ou ETHUSDT', 'error');
+        }
+        return;
+    }
+    
+    const operation = {
+        asset,
+        type,
+        strike,
+        annualRate,
+        days,
+        btcInvested,
+        btcPremium,
+        status: 'Subscrito',
+        exercised: false,
+        expiryDate: new Date(Date.now() + (days * 24 * 60 * 60 * 1000)).toISOString(),
+        finalPrice: null
+    };
+    
+    try {
+        // Usar dbjson para adicionar operação
+        const newOperation = await window.database.addOperation(operation);
+        
+        if (typeof showNotification === 'function') {
+            showNotification(`✅ Operação ${asset} adicionada com sucesso!`, 'success');
+        }
+        closeOperationModal();
+        await loadOperations();
+    } catch (error) {
+        console.error('Erro ao adicionar operação:', error);
+        if (typeof showNotification === 'function') {
+            showNotification('❌ Erro ao adicionar operação', 'error');
+        }
+    }
+}
+
+// Atualizar operação usando dbjson
+async function updateOperation() {
+    const operationId = parseInt(document.getElementById('editOperationId').value);
+    const asset = formatAsset(document.getElementById('newAsset').value);
+    
+    const updates = {
+        asset: asset,
+        type: document.getElementById('newType').value,
+        strike: parseFloat(document.getElementById('newStrike').value),
+        annualRate: parseFloat(document.getElementById('newRate').value),
+        days: parseInt(document.getElementById('newDays').value),
+        btcInvested: parseFloat(document.getElementById('newBtcInvested').value),
+        btcPremium: parseFloat(document.getElementById('newBtcPremium').value)
+    };
+
+    try {
+        // Usar dbjson para atualizar operação
+        await window.database.updateOperation(operationId, updates);
+        
+        if (typeof showNotification === 'function') {
+            showNotification(`✅ Operação ${asset} atualizada com sucesso!`, 'success');
+        }
+        closeOperationModal();
+        await loadOperations();
+    } catch (error) {
+        console.error('Erro ao atualizar operação:', error);
+        if (typeof showNotification === 'function') {
+            showNotification('❌ Erro ao atualizar operação', 'error');
+        }
+    }
+}
+
+// Remover operação usando dbjson
+async function removeOperation(id) {
+    try {
+        // Usar dbjson para remover operação
+        await window.database.deleteOperation(id);
+        
+        if (typeof showNotification === 'function') {
+            showNotification('🗑️ Operação removida com sucesso!', 'success');
+        }
+        await loadOperations();
+    } catch (error) {
+        console.error('Erro ao remover operação:', error);
+        if (typeof showNotification === 'function') {
+            showNotification('❌ Erro ao remover operação', 'error');
+        }
+    }
+}
+
+// Manter as funções antigas como fallback
 async function loadOperationsFromJSON() {
     try {
         const response = await fetch('./data/data.json');
@@ -590,14 +722,142 @@ window.onclick = function(event) {
     }
 }
 
-// Atualizar o DOMContentLoaded para incluir o carregamento do estado
+async function updateCurrentPrice(asset = null) {
+    const targetAsset = asset || currentAsset;
+    
+    try {
+        const response = await fetch(`https://api.binance.com/api/v3/ticker/price?symbol=${targetAsset}`);
+        const data = await response.json();
+        
+        if (data.price) {
+            currentBTCPrice = parseFloat(data.price);
+            document.getElementById('priceDisplay').textContent = currentBTCPrice.toLocaleString('pt-BR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            document.getElementById('currentPrice').value = currentBTCPrice;
+            
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = 
+                `Última atualização: ${now.toLocaleTimeString('pt-BR')} (${targetAsset})`;
+            
+            updateTable();
+            updateSummary();
+            
+            if (typeof showNotification === 'function') {
+                showNotification(`💰 Cotação atualizada: $${currentBTCPrice.toLocaleString('pt-BR')}`, 'success', 2000);
+            }
+        }
+    } catch (error) {
+        console.error('Erro ao buscar preço:', error);
+        if (typeof showNotification === 'function') {
+            showNotification('❌ Erro ao atualizar cotação da Binance', 'error');
+        }
+    }
+}
+
+function toggleBackupSection() {
+    const content = document.getElementById('backupContent');
+    const toggleBtn = document.getElementById('backupToggleBtn');
+    const icon = document.getElementById('backupToggleIcon');
+    
+    if (content.classList.contains('collapsed')) {
+        // Expandir
+        content.classList.remove('collapsed');
+        content.classList.add('expanded');
+        toggleBtn.classList.add('expanded');
+        icon.textContent = '▲'; // Seta para cima quando mostrando
+        localStorage.setItem('backupExpanded', 'true');
+    } else {
+        // Colapsar
+        content.classList.remove('expanded');
+        content.classList.add('collapsed');
+        toggleBtn.classList.remove('expanded');
+        icon.textContent = '▼'; // Seta para baixo quando escondido
+        localStorage.setItem('backupExpanded', 'false');
+    }
+}
+
+// Função para carregar estado do backup
+function loadBackupState() {
+    const content = document.getElementById('backupContent');
+    const toggleBtn = document.getElementById('backupToggleBtn');
+    const icon = document.getElementById('backupToggleIcon');
+    const savedState = localStorage.getItem('backupExpanded');
+    
+    // Por padrão colapsado (false)
+    const isExpanded = savedState === 'true';
+    
+    if (isExpanded) {
+        content.classList.remove('collapsed');
+        content.classList.add('expanded');
+        toggleBtn.classList.add('expanded');
+        icon.textContent = '▲'; // Seta para cima quando mostrando
+    } else {
+        content.classList.remove('expanded');
+        content.classList.add('collapsed');
+        toggleBtn.classList.remove('expanded');
+        icon.textContent = '▼'; // Seta para baixo quando escondido
+    }
+}
+
+// Função para alternar seção de análise detalhada
+function toggleAnalysisSection() {
+    const content = document.getElementById('analysisContent');
+    const toggleBtn = document.getElementById('analysisToggleBtn');
+    const icon = document.getElementById('analysisToggleIcon');
+    
+    if (content.classList.contains('collapsed')) {
+        // Expandir
+        content.classList.remove('collapsed');
+        content.classList.add('expanded');
+        toggleBtn.classList.add('expanded');
+        icon.textContent = '▲'; // Seta para cima quando mostrando
+        localStorage.setItem('analysisExpanded', 'true');
+    } else {
+        // Colapsar
+        content.classList.remove('expanded');
+        content.classList.add('collapsed');
+        toggleBtn.classList.remove('expanded');
+        icon.textContent = '▼'; // Seta para baixo quando escondido
+        localStorage.setItem('analysisExpanded', 'false');
+    }
+}
+
+// Função para carregar estado da análise detalhada
+function loadAnalysisState() {
+    const content = document.getElementById('analysisContent');
+    const toggleBtn = document.getElementById('analysisToggleBtn');
+    const icon = document.getElementById('analysisToggleIcon');
+    const savedState = localStorage.getItem('analysisExpanded');
+    
+    // Por padrão colapsado (false)
+    const isExpanded = savedState === 'true';
+    
+    if (isExpanded) {
+        content.classList.remove('collapsed');
+        content.classList.add('expanded');
+        toggleBtn.classList.add('expanded');
+        icon.textContent = '▲';
+    } else {
+        content.classList.remove('expanded');
+        content.classList.add('collapsed');
+        toggleBtn.classList.remove('expanded');
+        icon.textContent = '▼';
+    }
+}
+
+// Atualizar o DOMContentLoaded
 document.addEventListener('DOMContentLoaded', async function() {
     try {
-        // Inicializar banco de dados
-        // await initializeDatabase();
-        
         // Carregar estado da análise detalhada
-        loadDetailedAnalysisState();
+        loadAnalysisState();
+        
+        // Carregar estado do backup
+        loadBackupState();
+        
+        // Carregar estado do TradingView
+        loadTradingViewState();
         
         // Configurar formulário de operação
         // setupOperationForm();
@@ -622,3 +882,124 @@ document.addEventListener('DOMContentLoaded', async function() {
         showNotification('Erro ao inicializar sistema', 'error');
     }
 });
+
+// Variável global para o widget TradingView
+let tradingViewWidget = null;
+
+// Função para alternar seção do TradingView
+function toggleTradingViewSection() {
+    const content = document.getElementById('tradingViewContent');
+    const toggleBtn = document.getElementById('tradingViewToggleBtn');
+    const icon = document.getElementById('tradingViewToggleIcon');
+    
+    if (content.classList.contains('collapsed')) {
+        // Expandir
+        content.classList.remove('collapsed');
+        content.classList.add('expanded');
+        toggleBtn.classList.add('expanded');
+        icon.textContent = '▲'; // Seta para cima quando mostrando
+        localStorage.setItem('tradingViewExpanded', 'true');
+        
+        // Inicializar o widget TradingView quando expandir
+        if (!tradingViewWidget) {
+            initializeTradingView();
+        }
+    } else {
+        // Colapsar
+        content.classList.remove('expanded');
+        content.classList.add('collapsed');
+        toggleBtn.classList.remove('expanded');
+        icon.textContent = '▼'; // Seta para baixo quando escondido
+        localStorage.setItem('tradingViewExpanded', 'false');
+    }
+}
+
+// Função para carregar estado do TradingView
+function loadTradingViewState() {
+    const content = document.getElementById('tradingViewContent');
+    const toggleBtn = document.getElementById('tradingViewToggleBtn');
+    const icon = document.getElementById('tradingViewToggleIcon');
+    const savedState = localStorage.getItem('tradingViewExpanded');
+    
+    // Por padrão colapsado (false)
+    const isExpanded = savedState === 'true';
+    
+    if (isExpanded) {
+        content.classList.remove('collapsed');
+        content.classList.add('expanded');
+        toggleBtn.classList.add('expanded');
+        icon.textContent = '▲'; // Seta para cima quando mostrando
+        
+        // Inicializar o widget se estiver expandido
+        setTimeout(() => {
+            initializeTradingView();
+        }, 100);
+    } else {
+        content.classList.remove('expanded');
+        content.classList.add('collapsed');
+        toggleBtn.classList.remove('expanded');
+        icon.textContent = '▼'; // Seta para baixo quando escondido
+    }
+}
+
+// Função para inicializar o widget TradingView
+function initializeTradingView() {
+    if (tradingViewWidget) {
+        return; // Widget já inicializado
+    }
+    
+    // Verificar se o script do TradingView já foi carregado
+    if (typeof TradingView === 'undefined') {
+        // Carregar o script do TradingView
+        const script = document.createElement('script');
+        script.src = 'https://s3.tradingview.com/tv.js';
+        script.onload = function() {
+            createTradingViewWidget();
+        };
+        document.head.appendChild(script);
+    } else {
+        createTradingViewWidget();
+    }
+}
+
+// Função para criar o widget TradingView
+function createTradingViewWidget() {
+    try {
+        tradingViewWidget = new TradingView.widget({
+            "width": "100%",
+            "height": 550,
+            "symbol": "BITSTAMP:BTCUSDT",
+            "interval": "D",
+            "timezone": "Etc/UTC",
+            "theme": document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+            "style": "1",
+            "locale": "pt",
+            "toolbar_bg": "#f1f3f6",
+            "enable_publishing": false,
+            "hide_side_toolbar": false,
+            "allow_symbol_change": true,
+            "show_popup_button": true,
+            "details": true,
+            "popup_width": "1000",
+            "popup_height": "650",
+            "container_id": "tradingview_chart"
+        });
+    } catch (error) {
+        console.error('Erro ao inicializar TradingView:', error);
+    }
+}
+
+// Função para atualizar tema do TradingView
+function updateTradingViewTheme() {
+    if (tradingViewWidget) {
+        // Recriar o widget com o novo tema
+        tradingViewWidget = null;
+        document.getElementById('tradingview_chart').innerHTML = '';
+        
+        setTimeout(() => {
+            if (document.getElementById('tradingViewContent').classList.contains('expanded')) {
+                createTradingViewWidget();
+            }
+        }, 100);
+    }
+}

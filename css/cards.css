@@ -969,3 +969,485 @@ body {
     align-items: center;
     gap: 10px;
 }
+
+/* Estilos para conteúdo colapsível do backup */
+.card-content {
+    background: var(--adminkit-bg-card);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-content.collapsed {
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+}
+
+.card-content.expanded {
+    max-height: 2000px;
+    opacity: 1;
+    padding: 20px;
+}
+
+/* Seção TradingView */
+.tradingview-section {
+    margin-bottom: 30px;
+}
+
+.tradingview-card {
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Header do TradingView */
+.tradingview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--adminkit-border);
+}
+
+.tradingview-header h2 {
+    margin: 0;
+    color: var(--adminkit-text-primary);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Botão toggle do TradingView */
+.tradingview-toggle-btn {
+    background: var(--adminkit-bg-secondary);
+    border: 1px solid var(--adminkit-border);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--adminkit-text-primary);
+}
+
+.tradingview-toggle-btn:hover {
+    background: var(--adminkit-bg-primary);
+    border-color: var(--adminkit-primary);
+    transform: scale(1.05);
+}
+
+.tradingview-toggle-btn.expanded {
+    background: var(--adminkit-primary);
+    color: white;
+    border-color: var(--adminkit-primary);
+}
+
+/* Container do widget TradingView */
+.tradingview-widget-container {
+    width: 100%;
+    height: 550px;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--adminkit-bg-secondary);
+}
+
+#tradingview_chart {
+    width: 100%;
+    height: 100%;
+}
+
+/* Responsividade para o gráfico */
+@media (max-width: 768px) {
+    .tradingview-widget-container {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tradingview-widget-container {
+        height: 300px;
+    }
+}
+
+/* Estilos para header do backup */
+.backup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.backup-header h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1.2rem;
+}
+
+/* Botão toggle do backup */
+.backup-toggle-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-color);
+}
+
+.backup-toggle-btn:hover {
+    background: var(--hover-bg);
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+}
+
+.backup-toggle-btn.expanded {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.chevron-icon {
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+/* Header da análise detalhada */
+.analysis-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0;
+}
+
+.analysis-header h2 {
+    margin: 0;
+    color: var(--adminkit-text-primary);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Botão toggle melhorado */
+.analysis-toggle-btn {
+    background: var(--adminkit-bg-secondary);
+    border: 1px solid var(--adminkit-border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 36px;
+}
+
+.analysis-toggle-btn:hover {
+    background: var(--adminkit-bg-primary);
+    border-color: var(--adminkit-primary);
+    box-shadow: 0 2px 8px var(--adminkit-shadow);
+}
+
+/* Ícone chevron */
+.chevron-icon {
+    font-size: 16px;
+    color: var(--adminkit-text-secondary);
+    transition: transform 0.3s ease;
+    font-weight: bold;
+}
+
+.analysis-toggle-btn:hover .chevron-icon {
+    color: var(--adminkit-primary);
+}
+
+/* Rotação do ícone quando expandido */
+.analysis-toggle-btn.expanded .chevron-icon {
+    transform: rotate(180deg);
+}
+
+/* Conteúdo da análise */
+.analysis-content {
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.analysis-content.collapsed {
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+}
+
+.analysis-content.expanded {
+    max-height: 2000px;
+    opacity: 1;
+    padding: 0;
+}
+
+.table-wrapper {
+    padding: 20px;
+    overflow-x: auto;
+}
+
+/* Ajustes para o container da tabela */
+.tables-container {
+    margin-top: 20px;
+}
+
+.tables-container.hidden {
+    display: none;
+}
+
+.avg-price {
+    margin-top: 10px;
+    font-size: 0.85em;
+    opacity: 0.9;
+}
+
+.avg-price-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+/* Variações de cores para diferentes cards */
+.summary-card.profit {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
+
+.summary-card.loss {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.summary-card.neutral {
+    background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+}
+
+/* Cards de métricas com estilo moderno */
+/* Cards de métricas - estilo da imagem 3 */
+.summary {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+
+.summary-card {
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 220px;
+    flex: 1;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    color: var(--adminkit-text-primary);
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.summary-card h3 {
+    color: var(--adminkit-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.summary-card .value {
+    color: var(--adminkit-text-primary);
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.summary-card small {
+    color: var(--adminkit-text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+/* Cards específicos com gradientes e ícones coloridos */
+.btc-profit {
+    background: linear-gradient(135deg, #f7931e 0%, #ff6b35 100%);
+    color: white;
+}
+
+.btc-profit::before {
+    content: '₿';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 32px;
+    opacity: 0.3;
+    font-weight: bold;
+}
+
+.usd-profit {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+}
+
+.usd-profit::before {
+    content: '$';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 32px;
+    opacity: 0.3;
+    font-weight: bold;
+}
+
+.operations {
+    background: linear-gradient(135deg, #3498db 0%, #5dade2 100%);
+    color: white;
+}
+
+.operations::before {
+    content: '📊';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    opacity: 0.6;
+}
+
+.success-rate {
+    background: linear-gradient(135deg, #9b59b6 0%, #bb6bd9 100%);
+    color: white;
+}
+
+.success-rate::before {
+    content: '📈';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    opacity: 0.6;
+}
+
+/* Card global centralizado */
+.global-card {
+    max-width: 1200px;
+    margin: 20px auto;
+    background: var(--adminkit-bg-card);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--adminkit-border);
+    overflow: hidden;
+}
+
+.global-card-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    padding: 25px 30px;
+    border-bottom: 1px solid var(--adminkit-border);
+}
+
+.global-card-header h1 {
+    color: var(--adminkit-text-primary);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.global-card-body {
+    padding: 30px;
+    background: var(--adminkit-bg-primary);
+}
+
+/* Ajustes para o container principal */
+body {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    min-height: 100vh;
+    padding: 0;
+}
+
+.container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Header dentro do card global */
+.header {
+    background: transparent;
+    border-bottom: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    display: none; /* Será movido para o header do card global */
+}
+
+/* Backup card com novo estilo */
+.backup-card {
+    background: var(--adminkit-bg-card);
+    border: 1px solid var(--adminkit-border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.backup-card h3 {
+    color: var(--adminkit-text-primary);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Tabela com novo estilo */
+.table-section {
+    background: var(--adminkit-bg-card);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--adminkit-border);
+}
+
+.table-section h2 {
+    color: var(--adminkit-text-primary);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

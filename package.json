@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "dbjson": "^1.0.0"
+  }
+}

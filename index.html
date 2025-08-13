@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 
+<!-- start server
+python -m http.server -->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,6 +43,7 @@
                 <!-- Main content -->
                 <div class="main-content">
                     <!-- Controles inline -->
+                    <!-- Remover o checkbox da seção controls-inline -->
                     <div class="controls-inline">
                         <!-- Card de cotação - largura reduzida -->
                         <div class="price-card price-card-compact">
@@ -108,35 +112,71 @@
                         </div>
                     </div>
 
-                    <!-- Seção de Gerenciamento de Backup -->
-                    <div class="backup-section">
-                        <div class="backup-card">
-                            <h3>🗄️ Gerenciamento de Backup</h3>
-                            
-                            <!-- Botões de backup em linha -->
-                            <div class="backup-controls-inline">
-                                <button id="downloadBackup" class="backup-btn">
-                                    📥 Baixar Backup JSON
-                                </button>
-                                
-                                <input type="file" id="uploadBackup" accept=".json" style="display: none;">
-                                <button id="uploadBackupBtn" class="backup-btn">
-                                    📤 Restaurar do Backup JSON
-                                </button>
-                                
-                                <button id="manualBackup" class="backup-btn">
-                                    💾 Salvar Backup Manual
+                    <!-- Seção do Gráfico TradingView -->
+                    <div class="tradingview-section">
+                        <div class="tradingview-card">
+                            <!-- Header do gráfico -->
+                            <div class="tradingview-header">
+                                <h2>📈 Gráfico BTC/USDT</h2>
+                                <button class="tradingview-toggle-btn" onclick="toggleTradingViewSection()" id="tradingViewToggleBtn" title="Mostrar/Esconder Gráfico">
+                                    <span class="chevron-icon" id="tradingViewToggleIcon">▼</span>
                                 </button>
                             </div>
                             
+                            <!-- Conteúdo do gráfico - inicialmente escondido -->
+                            <div class="card-content collapsed" id="tradingViewContent">
+                                <div class="tradingview-widget-container">
+                                    <div id="tradingview_chart"></div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Tabela de operações -->
+                    <!-- Seção de Gerenciamento de Backup com Toggle -->
+                    <div class="backup-section">
+                        <div class="backup-card">
+                            <!-- Header com botão toggle melhorado -->
+                            <div class="backup-header">
+                                <h2>🗄️ Gerenciamento de Backup</h2>
+                                <button class="backup-toggle-btn" onclick="toggleBackupSection()" id="backupToggleBtn" title="Mostrar/Esconder Backup">
+                                    <span class="chevron-icon" id="backupToggleIcon">▼</span>
+                                </button>
+                            </div>
+                            
+                            <!-- Conteúdo colapsível - inicialmente escondido -->
+                            <div class="card-content collapsed" id="backupContent">
+                                <!-- Botões de backup em linha -->
+                                <div class="backup-controls-inline">
+                                    <button id="downloadBackup" class="backup-btn">
+                                        📥 Baixar Backup JSON
+                                    </button>
+                                    
+                                    <input type="file" id="uploadBackup" accept=".json" style="display: none;">
+                                    <button id="uploadBackupBtn" class="backup-btn">
+                                        📤 Restaurar do Backup JSON
+                                    </button>
+                                    
+                                    <button id="manualBackup" class="backup-btn">
+                                        💾 Salvar Backup Manual
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabela de operações com Toggle melhorado -->
                     <div class="tables-container" id="detailedAnalysisSection">
-                        <div class="table-section">
+                        <!-- Header com botão toggle melhorado -->
+                        <div class="analysis-header">
                             <h2>📈 Análise Detalhada das Operações</h2>
-                            <div style="overflow-x: none;">
+                            <button class="analysis-toggle-btn" onclick="toggleAnalysisSection()" id="analysisToggleBtn" title="Mostrar/Esconder Análise">
+                                <span class="chevron-icon" id="analysisToggleIcon">▼</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Conteúdo colapsível - inicialmente escondido -->
+                        <div class="analysis-content collapsed" id="analysisContent">
+                            <div class="table-wrapper">
                                 <table id="operationsTable">
                                     <thead>
                                         <tr>
@@ -161,7 +201,6 @@
                                 </table>
                             </div>
                         </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -249,9 +288,11 @@
     <div id="notifications-area" class="notifications-container"></div>
 
     <!-- Scripts -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/dbjson@latest/dist/dbjson.min.js"></script> -->
     <script src="js/notifications.js"></script>
     <script src="js/theme-manager.js"></script>
     <script src="js/modal-manager.js"></script>
+    <script src="js/database-manager.js"></script>
     <script src="js/opcoes_btc.js"></script>
 </body>
 

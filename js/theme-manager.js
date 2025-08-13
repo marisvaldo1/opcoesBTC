@@ -79,6 +79,10 @@ function toggleTheme() {
     // Marcar que o usuário fez uma escolha manual
     localStorage.setItem('theme-user-preference', 'true');
     themeManager.toggleTheme();
+    // Adicionar esta linha na função que alterna temas
+    if (typeof updateTradingViewTheme === 'function') {
+        updateTradingViewTheme();
+    }
 }
 
 // Inicializar tema ao carregar
